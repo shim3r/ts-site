@@ -1,0 +1,52 @@
+:host {
+
+  .table-container {
+    width: 60%;
+    margin: 0 auto;
+  }
+
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+
+  .data-grid {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #ddd;
+    font-size: 16px;
+  }
+
+
+  .dx-data-row {
+    background-color: #f2f2f2;
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+  }
+
+
+  .dx-data-cell {
+    border: 1px solid #ddd;
+    padding: 8px;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+
+  .dx-row:nth-child(even) .dx-data-row {
+    background-color: #f9f9f9;
+  }
+
+
+  .dx-row:hover .dx-data-row {
+    background-color: #eaeaea;
+  }
+  .delete-button {
+    background-color: #ff0000; 
+    color: #000000; 
+    border: none;
+    
+  }
+}

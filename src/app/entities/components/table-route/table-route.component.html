@@ -1,0 +1,47 @@
+<div class="table-container">
+    <h1>Таблица</h1>
+    <dx-data-grid id="gridContainer"
+                  [dataSource]="users"
+                  [showBorders]="true"
+                  class="data-grid">
+      <dxo-editing [useIcons]="true"
+                   [allowDeleting]="true"
+                   [confirmDelete]="false">
+
+      </dxo-editing>
+        <dxo-paging [pageSize]="10"></dxo-paging>
+        <dxi-column dataField="id"
+                    caption="ID"
+                    [width]="'auto'">
+
+        </dxi-column>
+        <dxi-column dataField="name"
+                    caption="Имя"
+                    [width]="'auto'">
+
+        </dxi-column>
+        <dxi-column dataField="strength"
+                    caption="Сила"
+                    [width]="'auto'">
+
+        </dxi-column>
+        <dxi-column dataField="abilities"
+                    caption="Способности"
+                    [width]="'auto'">
+
+        </dxi-column>
+        <dxi-column dataField="level"
+                    caption="Уровень"
+                    [width]="100"
+                    [allowResizing]="false">
+
+        </dxi-column>
+        <dxi-column caption="Удаление" [width]="100" [allowResizing]="false">
+            <ng-template dxTemplate="cellTemplate" let-data>
+                <button class="delete-button" (click)="onDeleteUser(data)">
+                  Удалить
+                </button>
+            </ng-template>
+        </dxi-column>
+    </dx-data-grid>
+</div>

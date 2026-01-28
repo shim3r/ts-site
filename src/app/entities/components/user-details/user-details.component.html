@@ -1,0 +1,10 @@
+<div class="user-details-container">
+    <div class="user-details-header">{{ user.name }}</div>
+    <div class="user-details-content">
+      <p>Strength: {{ user.strength }}</p>
+      <p>Abilities: {{ user.abilities.join(', ') }}</p>
+      <p>Level: {{ user.level }}</p>
+    </div>
+    <button (click)="onDeleteUser()">Delete User</button>
+  </div>
+  

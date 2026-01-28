@@ -1,0 +1,28 @@
+:host {
+  .navbar {
+    display: flex;
+    background-color: #ffffff;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .content {
+    margin-top: 35px;
+  }
+
+  .nav-link {
+    flex-grow: 1;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #000;
+  }
+
+  .nav-link:hover {
+    background-color: #ffffff;
+  }
+
+  .active-link {
+    background-color: rgba(204, 204, 204, 0.8);
+  }
+
+}

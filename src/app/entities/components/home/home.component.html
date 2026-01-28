@@ -1,0 +1,141 @@
+<div class="container">
+  <div class="left-panel">
+    <div class="add-section">
+      <div class="form-group">
+        <label for="name">Имя героя</label><br>
+        <input id="name"
+               [(ngModel)]="user.name"
+               dxTextBox
+               required
+               pattern="[A-Za-zА-Яа-яЁё\s]+">
+      </div>
+
+      <div class="form-group">
+        <label for="strength">Сила</label><br>
+        <input type="number"
+               id="strength"
+               [(ngModel)]="user.strength"
+               dxNumberBox
+               [min]="1"
+               [max]="10">
+      </div>
+
+      <div class="form-group">
+        <label for="abilities">Способности</label><br>
+        <dx-tag-box [dataSource]="availableAbilities"
+                    [(value)]="user.abilities">
+
+        </dx-tag-box>
+      </div>
+
+      <div class="form-group">
+        <label for="level">Уровень</label><br>
+        <input type="number"
+               id="level"
+               [(ngModel)]="user.level"
+               dxNumberBox
+               [min]="1"
+               [max]="10">
+      </div>
+
+      <dx-button class="add-user-btn"
+                 (click)="onSubmit()"
+                 [disabled]="!isFormValid()">Добавить
+      </dx-button>
+
+    </div>
+
+
+    <div class="add-section">
+      <div class="form-group">
+        <label for="newAbility">Добавление способностей</label><br>
+        <input id="newAbility"
+               [(ngModel)]="newAbility"
+               dxTextBox
+               required>
+      </div>
+      <dx-button class="add-ability-btn"
+                 (click)="onAddAbility()"
+                 [disabled]="!isAbilityValid()">Добавить
+      </dx-button>
+    </div>
+
+  </div>
+
+  <div class="right-panel">
+    <div class="add-section">
+    <div class="search-container">
+      <label for="levelRange">Уровень героя</label><br>
+      <input type="number"
+             id="minLevel"
+             [(ngModel)]="minLevel"
+             (ngModelChange)="applyFilters()"
+             placeholder="Мин"
+             [min]="1"
+             [max]="10">
+      <input type="number"
+             id="maxLevel"
+             [(ngModel)]="maxLevel"
+             (ngModelChange)="applyFilters()"
+             placeholder="Макс"
+             [min]="1"
+             [max]="10">
+    </div>
+
+    <div class="search-container">
+      <label for="searchInput">Поиск по имени</label><br>
+      <input id="searchInput"
+             [(ngModel)]="searchTerm"
+             (input)="onSearch()"
+             dxTextBox>
+    </div>
+
+    <div class="search-container">
+      <label for="levelSort">Сортировка по уровню</label><br>
+      <dx-select-box [dataSource]="sortOptions"
+                     [(value)]="selectedSort"
+                     (onValueChanged)="applyFilters()">
+
+      </dx-select-box>
+  </div>
+
+    <div class="search-container">
+      <label for="abilitySelect">Способности</label><br>
+      <dx-tag-box [dataSource]="availableAbilities"
+                  [(value)]="selectedAbilities"
+                  mode="multi"
+                  (valueChange)="applyFilters()">
+
+      </dx-tag-box>
+    </div>
+
+  </div>
+    <div *ngFor="let user of users"
+         class="user-container">
+      <div class="user-header"
+           (click)="toggleAccordion(user.id)">
+        <div>{{ user.name }}</div>
+        <div class="arrow-icon">
+          <dx-button icon="chevronup"
+                     *ngIf="isAccordionExpanded(user.id)">
+
+          </dx-button>
+          <dx-button icon="chevrondown"
+                     *ngIf="!isAccordionExpanded(user.id)">
+
+          </dx-button>
+        </div>
+      </div>
+      <div class="user-details"
+           *ngIf="isAccordionExpanded(user.id)">
+        <div>Сила: {{ user.strength }}</div>
+        <div>Способности: {{ user.abilities }}</div>
+        <div>Уровень: {{ user.level }}</div>
+        <dx-button class="delete-btn"
+                   (click)="onDeleteUser(user.id)">Удалить
+        </dx-button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,101 @@
+:host {
+  .container {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .left-panel {
+    width: 35%;
+    margin-left: 100px;
+  }
+
+  .right-panel {
+    width: 45%;
+    margin-right: 100px;
+  }
+
+  .add-section {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+    width: 100%;
+
+    input {
+      width: 100%;
+    }
+  }
+
+  .user-container {
+    margin-bottom: 20px;
+    border: 1px solid rgba(204, 204, 204, 0.8);
+    border-radius: 10px;
+  }
+
+  .user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(240, 240, 240, 0.76);
+    padding: 10px;
+    cursor: pointer;
+  }
+
+  .user-details {
+    padding: 10px;
+  }
+
+  .arrow-icon {
+    margin-left: 10px;
+  }
+
+  .dx-button {
+    margin-right: 10px;
+
+    &.add-user-btn, &.add-ability-btn, &.delete-btn {
+      margin-bottom: 20px;
+      margin-left: 400px;
+      width: auto;
+      background-color: #2b1185;
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 3px 15px;
+      cursor: pointer;
+      display: block;
+    }
+
+    &.delete-btn {
+      background-color: #ff0000;
+      &:hover {
+        background-color: #ff0000;
+      }
+    }
+
+    &.accordion-btn {
+      width: 40px;
+    }
+  }
+
+  .search-container {
+    margin-bottom: 20px;
+    width: 100%;
+
+    input {
+      width: 100%;
+    }
+
+    label {
+      margin-right: 10px;
+    }
+  }
+
+  .sort-container label {
+    margin-right: 10px;
+  }
+
+}
